@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>English9 Midterm Quiz (Part 1 of 4) - 50 questions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#e6f2ff,#ffffff);padding:20px}
+.container{max-width:900px;margin:0 auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,0.1)}
+h1{margin-top:0;color:#043963}
+.question{margin-bottom:18px;padding:12px;border-radius:8px;background:#f7fbff}
+.choices label{display:block;margin:6px 0;padding:8px;border-radius:6px;border:1px solid #ddd;cursor:pointer}
+.controls{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+button{padding:8px 12px;border-radius:6px;border:0;background:#0b66b3;color:#fff;cursor:pointer}
+#timer{font-weight:bold;color:#c33}
+.result{padding:12px;background:#eef9ee;border:1px solid #cde9cd;border-radius:8px;margin-top:12px}
+.small{font-size:0.9em;color:#555}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>English Midterm Revision – Grade 9 (Part 1)</h1>
+<p class="small">Questions: 1–50 (partial). One question per page. Timer: <span id="timer">60:00</span></p>
+<form id="infoForm">
+<label>Your name: <input type="text" id="studentName" required></label>
+<label>Class: <input type="text" id="studentClass" required></label>
+<button type="button" id="startBtn">Start Quiz</button>
+</form>
+<div id="quizArea" style="display:none">
+<div id="qContainer"></div>
+<div class="controls">
+<button id="backBtn" type="button">Back</button>
+<button id="nextBtn" type="button">Next</button>
+<button id="submitBtn" type="button">Submit</button>
+</div>
+<div id="result" class="result" style="display:none"></div>
+</div>
+</div>
+<script>
+const questions = 
+[
+  {
+    "num": 1,
+    "question": "This vase was made by a famous ______ in the village.",
+    "choices": {
+      "A": "artisan",
+      "B": "tourist",
+      "C": "donor",
+      "D": "developer"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 2,
+    "question": "The new ______ includes swimming pools and modern gyms.",
+    "choices": {
+      "A": "suburbs",
+      "B": "facilities",
+      "C": "occasions",
+      "D": "pottery"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 3,
+    "question": "The police officer reminded the driver ______ the law.",
+    "choices": {
+      "A": "obey",
+      "B": "obeying",
+      "C": "to obey",
+      "D": "obeyed"
+    },
+    "answer": "C"
+  },
+  {
+    "num": 4,
+    "question": "He asked me ______ to start the machine.",
+    "choices": {
+      "A": "when",
+      "B": "how",
+      "C": "where",
+      "D": "why"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 5,
+    "question": "Minh is very ______; he always helps his neighbors.",
+    "choices": {
+      "A": "neighborly",
+      "B": "collect",
+      "C": "attractive",
+      "D": "donation"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 6,
+    "question": "We haven’t decided whether ______ to the countryside this weekenD.",
+    "choices": {
+      "A": "go",
+      "B": "to go",
+      "C": "going",
+      "D": "went"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 7,
+    "question": "My mother enjoys buying ______ food when we travel.",
+    "choices": {
+      "A": "speciality",
+      "B": "productive",
+      "C": "voluntary",
+      "D": "suburb"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 8,
+    "question": "That pagoda is a world-______ tourist attraction.",
+    "choices": {
+      "A": "proud",
+      "B": "famous",
+      "C": "pride",
+      "D": "enjoyable"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 9,
+    "question": "The old stories are often ______ from generation to generation.",
+    "choices": {
+      "A": "handed down",
+      "B": "taken care",
+      "C": "looked around",
+      "D": "gone out"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 10,
+    "question": "She doesn’t know what ______ for the festival.",
+    "choices": {
+      "A": "make",
+      "B": "making",
+      "C": "to make",
+      "D": "made"
+    },
+    "answer": "C"
+  },
+  {
+    "num": 11,
+    "question": "The ______ repaired the broken electrical wires yesterday.",
+    "choices": {
+      "A": "firefighter",
+      "B": "electrician",
+      "C": "artisan",
+      "D": "producer"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 12,
+    "question": "Students should learn how to work ______ in groups.",
+    "choices": {
+      "A": "collective",
+      "B": "collectively",
+      "C": "collect",
+      "D": "collector"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 13,
+    "question": "When I look at this picture, it reminds me ______ my childhooD.",
+    "choices": {
+      "A": "to",
+      "B": "on",
+      "C": "of",
+      "D": "for"
+    },
+    "answer": "C"
+  },
+  {
+    "num": 14,
+    "question": "My father often reads newspapers in the ______.",
+    "choices": {
+      "A": "suburb",
+      "B": "city centre",
+      "C": "neighbourhood",
+      "D": "occasion"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 15,
+    "question": "The firefighter risked his life to ______ the children.",
+    "choices": {
+      "A": "remind",
+      "B": "shorten",
+      "C": "preserve",
+      "D": "save"
+    },
+    "answer": "D"
+  },
+  {
+    "num": 16,
+    "question": "He asked me whether ______ the donation or not.",
+    "choices": {
+      "A": "make",
+      "B": "to make",
+      "C": "making",
+      "D": "made"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 17,
+    "question": "I couldn’t ______ the answer, so I asked my teacher.",
+    "choices": {
+      "A": "find out",
+      "B": "hand down",
+      "C": "go out",
+      "D": "shorten"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 18,
+    "question": "Roses usually have a sweet ______.",
+    "choices": {
+      "A": "property",
+      "B": "fragrance",
+      "C": "facility",
+      "D": "garbage"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 19,
+    "question": "He was very proud of his son’s ______.",
+    "choices": {
+      "A": "develop",
+      "B": "development",
+      "C": "developly",
+      "D": "developing"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 20,
+    "question": "The garbage collector helps to keep our ______ clean.",
+    "choices": {
+      "A": "community",
+      "B": "function",
+      "C": "suburb",
+      "D": "producer"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 21,
+    "question": "The teacher showed me where ______ extra materials.",
+    "choices": {
+      "A": "find",
+      "B": "finding",
+      "C": "to find",
+      "D": "found"
+    },
+    "answer": "C"
+  },
+  {
+    "num": 22,
+    "question": "My grandparents live in a quiet ______ near the river.",
+    "choices": {
+      "A": "neighbourhood",
+      "B": "donation",
+      "C": "product",
+      "D": "pride"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 23,
+    "question": "We must ______ on the amount of plastic we use.",
+    "choices": {
+      "A": "cut down",
+      "B": "give advice",
+      "C": "look for",
+      "D": "go out"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 24,
+    "question": "This factory has increased its ______ of rice products.",
+    "choices": {
+      "A": "produce",
+      "B": "productively",
+      "C": "production",
+      "D": "producer"
+    },
+    "answer": "C"
+  },
+  {
+    "num": 25,
+    "question": "I don’t know who ______ for help in this situation.",
+    "choices": {
+      "A": "ask",
+      "B": "asking",
+      "C": "to ask",
+      "D": "asked"
+    },
+    "answer": "C"
+  },
+  {
+    "num": 26,
+    "question": "He prided himself ______ being a skilled craftsman.",
+    "choices": {
+      "A": "at",
+      "B": "on",
+      "C": "with",
+      "D": "in"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 27,
+    "question": "The new shopping mall is a big ______ for this areA.",
+    "choices": {
+      "A": "development",
+      "B": "neighbourliness",
+      "C": "responsibility",
+      "D": "handcraft"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 28,
+    "question": "If you don’t wear a helmet, you may be punished by the ______.",
+    "choices": {
+      "A": "artisan",
+      "B": "donor",
+      "C": "police officer",
+      "D": "electrician"
+    },
+    "answer": "C"
+  },
+  {
+    "num": 29,
+    "question": "The teacher gave us useful ______ before the exam.",
+    "choices": {
+      "A": "advice",
+      "B": "advices",
+      "C": "advises",
+      "D": "advising"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 30,
+    "question": "He asked me whether ______ the meeting or not.",
+    "choices": {
+      "A": "attend",
+      "B": "to attend",
+      "C": "attending",
+      "D": "attended"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 31,
+    "question": "The children ______ well with their new classmates.",
+    "choices": {
+      "A": "go out",
+      "B": "get on",
+      "C": "look for",
+      "D": "cut down"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 32,
+    "question": "This souvenir is made from local ______.",
+    "choices": {
+      "A": "facilities",
+      "B": "craft",
+      "C": "function",
+      "D": "property"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 33,
+    "question": "The student didn’t know how ______ the problem.",
+    "choices": {
+      "A": "solve",
+      "B": "solving",
+      "C": "to solve",
+      "D": "solved"
+    },
+    "answer": "C"
+  },
+  {
+    "num": 34,
+    "question": "The festival will be held on a special ______.",
+    "choices": {
+      "A": "suburb",
+      "B": "occasion",
+      "C": "function",
+      "D": "neighbourhood"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 35,
+    "question": "Volunteers worked ______ to finish the project.",
+    "choices": {
+      "A": "voluntary",
+      "B": "voluntaryly",
+      "C": "voluntarily",
+      "D": "volunteer"
+    },
+    "answer": "C"
+  },
+  {
+    "num": 36,
+    "question": "Can you help me ______ my lost notebook?",
+    "choices": {
+      "A": "look for",
+      "B": "look around",
+      "C": "hand down",
+      "D": "take care"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 37,
+    "question": "This hotel offers an ______ view of the seA.",
+    "choices": {
+      "A": "attraction",
+      "B": "attractively",
+      "C": "attractive",
+      "D": "attract"
+    },
+    "answer": "C"
+  },
+  {
+    "num": 38,
+    "question": "I’m not sure whether ______ her now or later.",
+    "choices": {
+      "A": "call",
+      "B": "to call",
+      "C": "calling",
+      "D": "called"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 39,
+    "question": "The city has many modern ______ like hospitals and schools.",
+    "choices": {
+      "A": "facilities",
+      "B": "handicrafts",
+      "C": "fragrances",
+      "D": "occasions"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 40,
+    "question": "The children were taught to take care ______ their pets.",
+    "choices": {
+      "A": "for",
+      "B": "of",
+      "C": "in",
+      "D": "to"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 41,
+    "question": "We don’t know where ______ tickets for the show.",
+    "choices": {
+      "A": "get",
+      "B": "getting",
+      "C": "to get",
+      "D": "got"
+    },
+    "answer": "C"
+  },
+  {
+    "num": 42,
+    "question": "The artist displayed his new ______ at the fair.",
+    "choices": {
+      "A": "products",
+      "B": "neighbours",
+      "C": "producers",
+      "D": "voluntaries"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 43,
+    "question": "The boy was ______ for breaking the window.",
+    "choices": {
+      "A": "responsible",
+      "B": "responsibility",
+      "C": "responsibly",
+      "D": "respond"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 44,
+    "question": "We’ll go out for a walk, ______ it rains.",
+    "choices": {
+      "A": "if",
+      "B": "unless",
+      "C": "whether",
+      "D": "though"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 45,
+    "question": "We were wondering when ______ our exams.",
+    "choices": {
+      "A": "take",
+      "B": "taking",
+      "C": "to take",
+      "D": "took"
+    },
+    "answer": "C"
+  },
+  {
+    "num": 46,
+    "question": "The donation was given by a generous ______.",
+    "choices": {
+      "A": "donor",
+      "B": "producer",
+      "C": "collector",
+      "D": "artisan"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 47,
+    "question": "This ______ food is famous all over the worlD.",
+    "choices": {
+      "A": "original",
+      "B": "speciality",
+      "C": "productive",
+      "D": "responsible"
+    },
+    "answer": "B"
+  },
+  {
+    "num": 48,
+    "question": "The children went out to ______ in the park.",
+    "choices": {
+      "A": "look around",
+      "B": "find out",
+      "C": "hand down",
+      "D": "cut down"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 49,
+    "question": "She always works ______ and finishes tasks on time.",
+    "choices": {
+      "A": "productively",
+      "B": "pride",
+      "C": "developing",
+      "D": "proudly"
+    },
+    "answer": "A"
+  },
+  {
+    "num": 50,
+    "question": "We couldn’t decide what ______ for dinner.",
+    "choices": {
+      "A": "cook",
+      "B": "to cook",
+      "C": "cooked",
+      "D": "cooking"
+    },
+    "answer": "B"
+  }
+];
+
+let current = 0;
+let answers = {};
+let timerDuration = 60*60; // 60 minutes in seconds but since this is part1 of 4, you may adjust when combining
+let timerInterval = null;
+
+function renderQuestion(i){
+  const q = questions[i];
+  const container = document.getElementById('qContainer');
+  container.innerHTML = '';
+  const qdiv = document.createElement('div');
+  qdiv.className = 'question';
+  qdiv.innerHTML = '<h3>Question '+q.num+'</h3><p>'+escapeHtml(q.question)+'</p>';
+  const choices = document.createElement('div');
+  choices.className = 'choices';
+  for(const key of ['A','B','C','D']){
+    const label = document.createElement('label');
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'choice';
+    radio.value = key;
+    if(answers[q.num]===key) radio.checked = true;
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(' '+key+'. '+q.choices[key]));
+    choices.appendChild(label);
+  }
+  qdiv.appendChild(choices);
+  container.appendChild(qdiv);
+}
+
+function escapeHtml(text){ return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('studentName').value.trim();
+  const cls = document.getElementById('studentClass').value.trim();
+  if(!name || !cls){ alert('Please enter name and class.'); return; }
+  document.getElementById('infoForm').style.display='none';
+  document.getElementById('quizArea').style.display='block';
+  renderQuestion(current);
+  startTimer();
+});
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  saveAnswer();
+  if(current < questions.length-1){ current++; renderQuestion(current); }
+});
+
+document.getElementById('backBtn').addEventListener('click', ()=>{
+  saveAnswer();
+  if(current>0){ current--; renderQuestion(current); }
+});
+
+function saveAnswer(){
+  const q = questions[current];
+  const radios = document.getElementsByName('choice');
+  for(const r of radios) if(r.checked) { answers[q.num]=r.value; break; }
+}
+
+document.getElementById('submitBtn').addEventListener('click', ()=>{
+  if(!confirm('Are you sure you want to submit?')) return;
+  saveAnswer();
+  finishQuiz();
+});
+
+function finishQuiz(){
+  clearInterval(timerInterval);
+  // compute score
+  let correct = 0;
+  let details = [];
+  for(const q of questions){
+    const user = answers[q.num] || '';
+    const right = q.answer;
+    const ok = user === right;
+    if(ok) correct++;
+    details.push({num:q.num, question:q.question, user, right, ok});
+  }
+  const percent = Math.round(correct / questions.length * 100);
+  const resDiv = document.getElementById('result');
+  resDiv.style.display='block';
+  resDiv.innerHTML = '<h3>Result</h3><p>You scored <strong>'+correct+'/'+questions.length+'</strong> ('+percent+'%).</p>';
+  resDiv.innerHTML += '<h4>Answers review</h4>';
+  resDiv.innerHTML += '<ol>' + details.map(d => '<li><strong>Q'+d.num+'</strong>: your answer: '+(d.user||'<em>blank</em>')+' - correct: '+d.right + (d.ok? ' ✅':' ❌') + '<br><em>'+escapeHtml(d.question)+'</em></li>').join('') + '</ol>';
+  window.scrollTo(0,0);
+}
+
+function startTimer(){
+  const el = document.getElementById('timer');
+  let t = timerDuration;
+  function tick(){
+    const m = Math.floor(t/60), s = t%60;
+    el.textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    if(t<=0){ clearInterval(timerInterval); alert('Time is up! Submitting now.'); saveAnswer(); finishQuiz(); }
+    t--; 
+  }
+  tick();
+  timerInterval = setInterval(tick, 1000);
+}
+
+</script>
+</body>
+</html>
